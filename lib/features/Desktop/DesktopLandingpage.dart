@@ -39,10 +39,9 @@ class _DesktopLandingpageState extends State<DesktopLandingpage> {
         child: AppBar(
           title: Padding(
             padding: const EdgeInsets.only(top: 10.0),
-            child: Agrandir(
-              text: "SERENITY SUITE",
-              spacing: 2,
-              fontsize: Fontsize.webH3,
+            child: SizedBox(
+              width: 200,
+              child: Image.asset('assets/images/Serenity_Suites.png'),
             ),
           ),
           backgroundColor: AppColors.mainBG,
@@ -139,11 +138,11 @@ class _DesktopLandingpageState extends State<DesktopLandingpage> {
               alignment: Alignment.center,
             ),
             Padding(
-              padding: EdgeInsets.only(right: 14, bottom: 10),
+              padding: EdgeInsets.all(40),
               child: Align(
-                alignment: Alignment.bottomRight,
-                child: BrightSunshine(
-                  text: "Experience comfort, convenience & true Serenity!",
+                alignment: Alignment.bottomLeft,
+                child: CanvaSans(
+                  text: "Experience comfort, convenience \n& true Serenity!",
                   fontsize: Fontsize.webH2,
                   fontWeight: FontWeight.w600,
                   fontcolor: AppColors.mainBG,

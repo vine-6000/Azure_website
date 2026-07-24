@@ -10,12 +10,11 @@ class DesktopBookinginfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     double scrWidth = MediaQuery.of(context).size.width;
+    double containerWidth = scrWidth * 0.28;
 
     return Padding(
       padding: EdgeInsets.only(left: scrWidth * 0.035),
-      child: const Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Column(
         children: [
           CanvaSans(
             text: "Booking Information",
@@ -23,18 +22,20 @@ class DesktopBookinginfo extends StatelessWidget {
             fontWeight: FontWeight.w700,
             fontcolor: AppColors.softblack,
           ),
-          SizedBox(height: 20),
-          BookingHoursSection(),
           SizedBox(height: 30),
-          CanvaSans(
-            text: "Key pick up via mailbox",
-            fontsize: Fontsize.webH3,
-            fontcolor: AppColors.softblack,
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(width: 20),
+                BookingHoursSection(containerWidth: containerWidth),
+                SizedBox(width: 20),
+                ImportantNotesSection(containerWidth: containerWidth),
+                SizedBox(width: 20),
+                RatesSection(containerWidth: containerWidth),
+              ],
+            ),
           ),
-          SizedBox(height: 70),
-          ImportantNotesSection(),
-          SizedBox(height: 70),
-          RatesSection(),
           SizedBox(height: 50),
           LuxuryButton(text: "Book Now!"),
         ],
@@ -44,182 +45,223 @@ class DesktopBookinginfo extends StatelessWidget {
 }
 
 class BookingHoursSection extends StatelessWidget {
-  const BookingHoursSection({super.key});
+  final double containerWidth;
+
+  const BookingHoursSection({required this.containerWidth, super.key});
+
+  final Color textColor = AppColors.lightorange;
 
   @override
   Widget build(BuildContext context) {
-    return const SizedBox(
-      width: 440,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          CanvaSans(
-            text: "Hours",
-            fontsize: Fontsize.webH2,
-            fontcolor: AppColors.vividorange,
-          ),
-          SizedBox(height: 15),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  CanvaSans(
-                    text: "Check In",
-                    fontsize: Fontsize.webH3,
-                    fontcolor: AppColors.softblack,
-                  ),
-                  CanvaSans(
-                    text: "Check Out",
-                    fontsize: Fontsize.webH3,
-                    fontcolor: AppColors.softblack,
-                  ),
-                ],
-              ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  CanvaSans(
-                    text: "2 PM",
-                    fontsize: Fontsize.webH3,
-                    fontcolor: AppColors.softblack,
-                  ),
-                  CanvaSans(
-                    text: "12 Noon",
-                    fontsize: Fontsize.webH3,
-                    fontcolor: AppColors.softblack,
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ],
+    return Container(
+      width: containerWidth,
+      decoration: BoxDecoration(
+        color: AppColors.brown,
+        borderRadius: BorderRadius.all(Radius.circular(20)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            CanvaSans(
+              text: "Hours",
+              fontsize: Fontsize.webH2,
+              fontcolor: textColor,
+              fontWeight: FontWeight.w600,
+            ),
+            SizedBox(height: 30),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CanvaSans(
+                      text: "Check In",
+                      fontsize: Fontsize.webH3,
+                      fontcolor: textColor,
+                    ),
+                    CanvaSans(
+                      text: "Check Out",
+                      fontsize: Fontsize.webH3,
+                      fontcolor: textColor,
+                    ),
+                  ],
+                ),
+                SizedBox(width: 50),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    CanvaSans(
+                      text: "2 PM",
+                      fontsize: Fontsize.webH3,
+                      fontcolor: textColor,
+                    ),
+                    CanvaSans(
+                      text: "12 Noon",
+                      fontsize: Fontsize.webH3,
+                      fontcolor: textColor,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+            SizedBox(height: 30),
+            CanvaSans(
+              text: "Key pick up via mailbox",
+              fontsize: Fontsize.webH3,
+              fontcolor: textColor,
+            ),
+          ],
+        ),
       ),
     );
   }
 }
 
 class ImportantNotesSection extends StatelessWidget {
-  const ImportantNotesSection({super.key});
+  final double containerWidth;
+
+  const ImportantNotesSection({required this.containerWidth, super.key});
+
+  final Color textColor = AppColors.lightorange;
 
   @override
   Widget build(BuildContext context) {
-    return const Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        CanvaSans(
-          text: "Important Notes",
-          fontsize: Fontsize.webH2,
-          fontcolor: AppColors.vividorange,
+    return Container(
+      width: containerWidth,
+
+      decoration: BoxDecoration(
+        color: AppColors.brown,
+        borderRadius: BorderRadius.all(Radius.circular(20)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(30),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            CanvaSans(
+              text: "Important Notes",
+              fontsize: Fontsize.webH2,
+              fontcolor: textColor,
+              fontWeight: FontWeight.w600,
+            ),
+            Padding(
+              padding: EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CanvaSans(
+                    text: "\u2022 Pool is closed every Tuesday for maintenance",
+                    fontsize: Fontsize.webH3,
+                    fontcolor: textColor,
+                  ),
+                  CanvaSans(
+                    text: "\u2022 Proper swimwear required",
+                    fontsize: Fontsize.webH3,
+                    fontcolor: textColor,
+                  ),
+                  CanvaSans(
+                    text: "\u2022 Non-smoking unit",
+                    fontsize: Fontsize.webH3,
+                    fontcolor: textColor,
+                  ),
+                  CanvaSans(
+                    text: "\u2022 Light cooking only",
+                    fontsize: Fontsize.webH3,
+                    fontcolor: textColor,
+                  ),
+                  CanvaSans(
+                    text: "\u2022 Clean as you go",
+                    fontsize: Fontsize.webH3,
+                    fontcolor: textColor,
+                  ),
+                  CanvaSans(
+                    text: "\u2022 Security deposit: ₱1,000 (refundable)",
+                    fontsize: Fontsize.webH3,
+                    fontcolor: textColor,
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
-        Padding(
-          padding: EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              CanvaSans(
-                text: "\u2022 Pool is closed every Tuesday for maintenance",
-                fontsize: Fontsize.webH3,
-                fontcolor: AppColors.softblack,
-              ),
-              CanvaSans(
-                text: "\u2022 Proper swimwear required",
-                fontsize: Fontsize.webH3,
-                fontcolor: AppColors.softblack,
-              ),
-              CanvaSans(
-                text: "\u2022 Non-smoking unit",
-                fontsize: Fontsize.webH3,
-                fontcolor: AppColors.softblack,
-              ),
-              CanvaSans(
-                text: "\u2022 Light cooking only",
-                fontsize: Fontsize.webH3,
-                fontcolor: AppColors.softblack,
-              ),
-              CanvaSans(
-                text: "\u2022 Clean as you go",
-                fontsize: Fontsize.webH3,
-                fontcolor: AppColors.softblack,
-              ),
-              CanvaSans(
-                text: "\u2022 Security deposit: ₱1,000 (refundable)",
-                fontsize: Fontsize.webH3,
-                fontcolor: AppColors.softblack,
-              ),
-            ],
-          ),
-        ),
-      ],
+      ),
     );
   }
 }
 
 class RatesSection extends StatelessWidget {
-  const RatesSection({super.key});
+  final double containerWidth;
 
+  const RatesSection({required this.containerWidth, super.key});
+  final Color textColor = AppColors.lightorange;
   @override
   Widget build(BuildContext context) {
-    return const SizedBox(
-      width: 630,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          CanvaSans(
-            text: "Rates",
-            fontsize: Fontsize.webH2,
-            fontcolor: AppColors.vividorange,
-          ),
-          SizedBox(height: 15),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  CanvaSans(
-                    text: "Weekdays",
-                    fontsize: Fontsize.webH3,
-                    fontcolor: AppColors.softblack,
-                  ),
-                  CanvaSans(
-                    text: "Weekends",
-                    fontsize: Fontsize.webH3,
-                    fontcolor: AppColors.softblack,
-                  ),
-                  CanvaSans(
-                    text: "Additional Person",
-                    fontsize: Fontsize.webH3,
-                    fontcolor: AppColors.softblack,
-                  ),
-                ],
-              ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  CanvaSans(
-                    text: "₱2,500 (2 people)",
-                    fontsize: Fontsize.webH3,
-                    fontcolor: AppColors.softblack,
-                  ),
-                  CanvaSans(
-                    text: "₱2,800 (2 people)",
-                    fontsize: Fontsize.webH3,
-                    fontcolor: AppColors.softblack,
-                  ),
-                  CanvaSans(
-                    text: "₱300/head (max. of 4 people)",
-                    fontsize: Fontsize.webH3,
-                    fontcolor: AppColors.softblack,
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ],
+    return Container(
+      width: containerWidth,
+
+      decoration: BoxDecoration(
+        color: AppColors.brown,
+        borderRadius: BorderRadius.all(Radius.circular(20)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            CanvaSans(
+              text: "Rates",
+              fontsize: Fontsize.webH2,
+              fontcolor: textColor,
+              fontWeight: FontWeight.w600,
+            ),
+            SizedBox(height: 15),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                CanvaSans(
+                  text: "Weekdays",
+                  fontsize: Fontsize.webH3,
+                  fontcolor: textColor,
+                  fontWeight: FontWeight.w700,
+                ),
+                CanvaSans(
+                  text: "₱2,500 (2 people)",
+                  fontsize: Fontsize.webH3,
+                  fontcolor: textColor,
+                ),
+                SizedBox(height: 20),
+                CanvaSans(
+                  text: "Weekends",
+                  fontsize: Fontsize.webH3,
+                  fontcolor: textColor,
+                  fontWeight: FontWeight.w700,
+                ),
+                CanvaSans(
+                  text: "₱2,800 (2 people)",
+                  fontsize: Fontsize.webH3,
+                  fontcolor: textColor,
+                ),
+                SizedBox(height: 20),
+                CanvaSans(
+                  text: "Additional Person",
+                  fontsize: Fontsize.webH3,
+                  fontcolor: textColor,
+                  fontWeight: FontWeight.w700,
+                ),
+                CanvaSans(
+                  text: "₱300/head \n(max. of 4 people)",
+                  fontsize: Fontsize.webH3,
+                  fontcolor: textColor,
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

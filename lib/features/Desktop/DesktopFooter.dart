@@ -20,32 +20,14 @@ class DesktopFooter extends StatelessWidget {
         ),
 
         Positioned(
-          left: 40,
+          left: 60,
           bottom: 50,
-          child: Row(
-            mainAxisSize: MainAxisSize.max,
-
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(
-                  100,
-                ), // High number makes it a perfect circle
-                child: Image.asset(
-                  'assets/images/SerenitySuitelogo.jpg',
-                  width: 100, // Width and height MUST be equal
-                  height: 100,
-                  fit: BoxFit
-                      .cover, // Ensures the square crops nicely into the circle center
-                ),
-              ),
-              const SizedBox(width: 30),
-              const Agrandir(
-                text: "SERENITY SUITE",
-                fontcolor: AppColors.softWhite,
-                fontWeight: FontWeight.w600,
-                fontsize: Fontsize.webH2,
-              ),
-            ],
+          child: SizedBox(
+            width: 350,
+            child: Image.asset(
+              'assets/images/Serenity_Suites.png',
+              color: AppColors.lightorange,
+            ),
           ),
         ),
         const SizedBox(height: 30),

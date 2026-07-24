@@ -41,13 +41,6 @@ class _MobileUserReviewsState extends State<MobileUserReviews> {
           ),
           leftbutton(left),
           rightbutton(right),
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Align(
-              alignment: Alignment.bottomCenter,
-              child: Text("(this is scrollable)"),
-            ),
-          ),
         ],
       ),
     );
