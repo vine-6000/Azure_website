@@ -33,7 +33,10 @@ class _MobileLandingpageState extends State<MobileLandingpage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Agrandir(text: "SERENITY SUITE", spacing: 2),
+        title: SizedBox(
+          width: 200,
+          child: Image.asset('assets/images/Serenity_Suites.png'),
+        ),
         backgroundColor: AppColors.mainBG,
       ),
 
@@ -69,7 +72,7 @@ class _MobileLandingpageState extends State<MobileLandingpage> {
               body(width, height),
               SizedBox(height: 30),
               Mobileamenitiespage(),
-
+              SizedBox(height: 30),
               Mobilebookinginfo(),
               SizedBox(height: 30),
               MobileUserReviews(),

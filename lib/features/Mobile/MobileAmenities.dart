@@ -183,6 +183,7 @@ class Ammeneties extends StatelessWidget {
         ),
       ],
     ),
+
     CanvaSans(text: "", fontsize: Fontsize.mobileBody),
     Column(
       crossAxisAlignment: CrossAxisAlignment.start,

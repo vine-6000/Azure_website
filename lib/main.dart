@@ -8,19 +8,17 @@ void main() {
   runApp(
     DevicePreview(
       enabled: !kReleaseMode,
-      builder: (context) => MyApp(), // Wrap your app
+      builder: (context) => MyApp(), 
     ),
   );
 }
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
-
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
-      title: 'Serenity Suite', // <--- Change this to your web app name!
+      title: 'Serenity Suite',
       theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
       locale: DevicePreview.locale(context),
       builder: DevicePreview.appBuilder,

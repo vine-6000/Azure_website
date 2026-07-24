@@ -30,24 +30,13 @@ class MobileFooter extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(
-                      100,
-                    ), // High number makes it a perfect circle
-                    child: Image.asset(
-                      'assets/images/SerenitySuitelogo.jpg',
-                      width: 50, // Width and height MUST be equal
-                      height: 50,
-                      fit: BoxFit
-                          .cover, // Ensures the square crops nicely into the circle center
-                    ),
-                  ),
                   const SizedBox(width: 10),
-                  const Agrandir(
-                    text: "SERENITY SUITE",
-                    fontcolor: AppColors.softWhite,
-                    fontWeight: FontWeight.w600,
-                    fontsize: Fontsize.mobileH2,
+                  SizedBox(
+                    width: 230,
+                    child: Image.asset(
+                      'assets/images/Serenity_Suites.png',
+                      color: AppColors.softWhite,
+                    ),
                   ),
                 ],
               ),

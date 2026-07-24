@@ -8,6 +8,8 @@ class AppColors {
   //Backgrounds
   static const Color mainBG = Color.fromRGBO(255, 249, 241, 1);
   static const Color azure = Color.fromRGBO(87, 149, 194, 1);
+  static const Color brown = Color.fromRGBO(41, 27, 19, 1);
+
   //Text Colors
   static const Color lightorange = Color.fromRGBO(255, 249, 241, 1);
   static const Color vividorange = Color.fromRGBO(219, 72, 9, 1);
