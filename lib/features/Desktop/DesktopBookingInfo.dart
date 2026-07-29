@@ -15,6 +15,7 @@ class DesktopBookinginfo extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.only(left: scrWidth * 0.035),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           CanvaSans(
             text: "Booking Information",

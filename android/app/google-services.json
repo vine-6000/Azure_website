@@ -1,0 +1,49 @@
+{
+  "project_info": {
+    "project_number": "322476457013",
+    "firebase_url": "https://for-azure-72736-default-rtdb.firebaseio.com",
+    "project_id": "for-azure-72736",
+    "storage_bucket": "for-azure-72736.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:322476457013:android:89ebd7c3b182afea84457c",
+        "android_client_info": {
+          "package_name": "com.example.azure_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAWhAV_mhfNJw7G62pEwDphzQIZohP5Lds"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:322476457013:android:bffeffb145fe095b84457c",
+        "android_client_info": {
+          "package_name": "com.example.azure_website"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAWhAV_mhfNJw7G62pEwDphzQIZohP5Lds"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
