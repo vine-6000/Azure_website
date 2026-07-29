@@ -2,6 +2,7 @@ import 'package:azure_website/core/constants/Colors.dart';
 import 'package:azure_website/core/constants/Fonts.dart';
 import 'package:azure_website/core/constants/Fontsizes.dart';
 import 'package:azure_website/features/Mobile/MobileAmenities.dart';
+import 'package:azure_website/features/Mobile/MobileAvailabity.dart';
 import 'package:azure_website/features/Mobile/MobileBookingInfo.dart';
 import 'package:azure_website/features/Mobile/MobileMeetHostspage.dart';
 import 'package:azure_website/features/Mobile/MobileUserReviews.dart';
@@ -76,6 +77,9 @@ class _MobileLandingpageState extends State<MobileLandingpage> {
               Mobilebookinginfo(),
               SizedBox(height: 30),
               MobileUserReviews(),
+              SizedBox(height: 30),
+
+              MobileAvailabilityPage(),
               SizedBox(height: 30),
               MobileFooter(),
             ],

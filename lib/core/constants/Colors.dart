@@ -20,6 +20,13 @@ class AppColors {
   //Selected
   static const Color midnightluxury = Color.fromRGBO(26, 36, 43, 0.5);
 
+  //Logo Colors
+  static const Color textGold = Color.fromRGBO(203, 153, 48, 1);
+  static const Color darkgreen = Color.fromRGBO(13, 39, 40, 1);
+  static const Color border1 = Color.fromRGBO(249, 246, 221, 1);
+  static const Color border2 = Color.fromRGBO(163, 128, 53, 1);
+  static const Color border3 = Color.fromRGBO(249, 234, 150, 1);
+
   //Personal Gradients
   static const Gradient darkgradient = const LinearGradient(
     begin: Alignment.topLeft,

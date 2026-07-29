@@ -120,6 +120,7 @@ class _GuestsState extends State<Guests> {
       child: SizedBox(
         width: 500,
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
           children: [
             Expanded(
               child: CanvaSans(

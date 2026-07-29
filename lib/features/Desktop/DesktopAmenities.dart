@@ -16,34 +16,54 @@ class _DesktopAmenitiesState extends State<DesktopAmenities> {
 
   // Loop through the local asset array and force-cache them into RAM ahead of time
   //basically loads the photos beforehand
+  late Future<void> precacheFuture;
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
 
-    // Loop through your local asset array and force-cache them into RAM ahead of time
+    precacheFuture = precacheAllImages();
+  }
+
+  Future<void> precacheAllImages() async {
     for (int i = 1; i <= number_of_photos; i++) {
-      //!CHANGE THIS DIRECTORY LATER, THIS IS NOT THE RIGHT PATH,
-      //!CREATE A NEW FOLDER SPECIFICLAYY CONTIANING THE PHOTOS THE WILL BE SHOWN IN THIS PAGE
-      precacheImage(AssetImage('assets/images/PHO$i.jpg'), context);
+      await precacheImage(
+        AssetImage('assets/images/Ammenitites_Photos/$i.jpg'),
+        context,
+      );
     }
+  }
+
+  final PageController controller = PageController();
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  void goNext() {
+    if (current_photo_number < number_of_photos) {
+      setState(() => current_photo_number++);
+    }
+    controller.nextPage(
+      duration: Duration(milliseconds: 300),
+      curve: Curves.easeInOut,
+    );
+  }
+
+  void goPrevious() {
+    if (current_photo_number > 1) {
+      setState(() => current_photo_number--);
+    }
+    controller.previousPage(
+      duration: Duration(milliseconds: 300),
+      curve: Curves.easeInOut,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     double scrWidth = MediaQuery.of(context).size.width;
-    // double scrHeight = MediaQuery.of(context).size.height;
-
-    void leftameneties() {
-      if (current_photo_number > 1) {
-        setState(() => current_photo_number--);
-      }
-    }
-
-    void rightameneties() {
-      if (current_photo_number < number_of_photos) {
-        setState(() => current_photo_number++);
-      }
-    }
 
     return Container(
       color: AppColors.mainBG,
@@ -64,46 +84,26 @@ class _DesktopAmenitiesState extends State<DesktopAmenities> {
             color: AppColors.softWhite,
             width: scrWidth,
             height: 600,
-
-            child: IntrinsicHeight(
-              child: SizedBox(
-                width: scrWidth,
-                child: Stack(
-                  children: [
-                    Row(
+            child: FutureBuilder(
+              future: precacheFuture,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState != ConnectionState.done) {
+                  return Center(child: CircularProgressIndicator());
+                }
+                return IntrinsicHeight(
+                  child: SizedBox(
+                    width: scrWidth,
+                    child: Stack(
                       children: [
-                        AnimatedSwitcher(
-                          duration: const Duration(
-                            milliseconds: 300,
-                          ), // Speed of the fade transition
-                          switchInCurve: Curves.easeIn,
-                          switchOutCurve: Curves.easeOut,
-
-                          child: Image.asset(
-                            width: scrWidth * 0.6,
-                            height: double.maxFinite,
-                            'assets/images/Ammenitites_Photos/$current_photo_number.jpg',
-                            key: ValueKey<int>(current_photo_number),
-                            fit: BoxFit.cover,
-                            alignment: Alignment.center,
-                          ),
-                        ),
-
-                        Expanded(
-                          child: Ammeneties(
-                            ammeneti_num: current_photo_number,
-                            ammeneti_reason: "",
-                            scrWidth: scrWidth,
-                          ),
-                        ),
+                        PicandText(controller: controller),
+                        leftbutton(goPrevious),
+                        rightbutton(goNext),
+                        photoMarker(current_photo_number, scrWidth),
                       ],
                     ),
-                    leftbutton(leftameneties),
-                    rightbutton(rightameneties),
-                    photoMarker(current_photo_number, scrWidth),
-                  ],
-                ),
-              ),
+                  ),
+                );
+              },
             ),
           ),
         ],
@@ -187,6 +187,47 @@ Widget rightbutton(Function() changeAmenneties) {
       ),
     ),
   );
+}
+
+class PicandText extends StatefulWidget {
+  final PageController controller;
+  const PicandText({required this.controller, super.key});
+
+  @override
+  State<PicandText> createState() => _PicandTextState();
+}
+
+class _PicandTextState extends State<PicandText> {
+  @override
+  Widget build(BuildContext context) {
+    double scrWidth = MediaQuery.of(context).size.width;
+    return PageView(
+      controller: widget.controller,
+      physics: NeverScrollableScrollPhysics(),
+      children: List.generate(5, (index) {
+        return Row(
+          children: [
+            Image.asset(
+              width: scrWidth * 0.6,
+              height: double.maxFinite,
+              'assets/images/Ammenitites_Photos/${index + 1}.jpg',
+              key: ValueKey<int>(index + 1),
+              fit: BoxFit.cover,
+              alignment: Alignment.center,
+            ),
+
+            Expanded(
+              child: Ammeneties(
+                ammeneti_num: index + 1,
+                ammeneti_reason: "",
+                scrWidth: scrWidth,
+              ),
+            ),
+          ],
+        );
+      }),
+    );
+  }
 }
 
 class Ammeneties extends StatelessWidget {

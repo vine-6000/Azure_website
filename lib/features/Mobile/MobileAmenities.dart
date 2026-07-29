@@ -14,24 +14,26 @@ class _MobileamenitiespageState extends State<Mobileamenitiespage> {
   int current_photo_number = 1;
   final int number_of_photos = 5;
 
-  // Loop through the local asset array and force-cache them into RAM ahead of time
-  //basically loads the photos beforehand
+  late Future<void> precacheFuture;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    precacheFuture = precacheAllImages();
+  }
 
-    // Loop through your local asset array and force-cache them into RAM ahead of time
+  Future<void> precacheAllImages() async {
     for (int i = 1; i <= number_of_photos; i++) {
-      //!CHANGE THIS DIRECTORY LATER, THIS IS NOT THE RIGHT PATH,
-      //!CREATE A NEW FOLDER SPECIFICLAYY CONTIANING THE PHOTOS THE WILL BE SHOWN IN THIS PAGE
-      precacheImage(AssetImage('assets/images/PHO$i.jpg'), context);
+      await precacheImage(
+        AssetImage('assets/images/Ammenitites_Photos/$i.jpg'),
+        context,
+      );
     }
   }
 
   @override
   Widget build(BuildContext context) {
     double scrWidth = MediaQuery.of(context).size.width;
-    // double scrHeight = MediaQuery.of(context).size.height;
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
@@ -47,75 +49,78 @@ class _MobileamenitiespageState extends State<Mobileamenitiespage> {
           color: AppColors.softWhite,
           width: scrWidth,
           height: 300,
-
-          child: Stack(
-            children: [
-              AnimatedSwitcher(
-                duration: const Duration(
-                  milliseconds: 300,
-                ), // Speed of the fade transition
-                switchInCurve: Curves.easeIn,
-                switchOutCurve: Curves.easeOut,
-                child: Image.asset(
-                  width: scrWidth,
-                  'assets/images/Ammenitites_Photos/$current_photo_number.jpg',
-                  key: ValueKey<int>(current_photo_number),
-                  fit: BoxFit.cover,
-                  alignment: Alignment.center,
-                ),
-              ),
-
-              Padding(
-                padding: const EdgeInsets.only(left: 10),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.black54,
+          child: FutureBuilder(
+            future: precacheFuture,
+            builder: (context, snapshot) {
+              if (snapshot.connectionState != ConnectionState.done) {
+                return Center(child: CircularProgressIndicator());
+              }
+              return Stack(
+                children: [
+                  AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 300),
+                    switchInCurve: Curves.easeIn,
+                    switchOutCurve: Curves.easeOut,
+                    child: Image.asset(
+                      width: scrWidth,
+                      'assets/images/Ammenitites_Photos/$current_photo_number.jpg',
+                      key: ValueKey<int>(current_photo_number),
+                      fit: BoxFit.cover,
+                      alignment: Alignment.center,
                     ),
-                    child: IconButton(
-                      onPressed: () {
-                        if (current_photo_number > 1) {
-                          setState(() => current_photo_number--);
-                        }
-                      },
-                      icon: Icon(
-                        Icons.chevron_left_rounded,
-                        size: 25,
-                        color: AppColors.softWhite,
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 10),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: Colors.black54,
+                        ),
+                        child: IconButton(
+                          onPressed: () {
+                            if (current_photo_number > 1) {
+                              setState(() => current_photo_number--);
+                            }
+                          },
+                          icon: Icon(
+                            Icons.chevron_left_rounded,
+                            size: 25,
+                            color: AppColors.softWhite,
+                          ),
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(right: 10),
-                child: Align(
-                  alignment: Alignment.centerRight,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.black54,
-                    ),
-                    child: IconButton(
-                      onPressed: () {
-                        if (current_photo_number < number_of_photos) {
-                          setState(() => current_photo_number++);
-                        }
-                      },
-                      icon: Icon(
-                        Icons.chevron_right_rounded,
-                        size: 25,
-                        color: AppColors.softWhite,
+                  Padding(
+                    padding: const EdgeInsets.only(right: 10),
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: Colors.black54,
+                        ),
+                        child: IconButton(
+                          onPressed: () {
+                            if (current_photo_number < number_of_photos) {
+                              setState(() => current_photo_number++);
+                            }
+                          },
+                          icon: Icon(
+                            Icons.chevron_right_rounded,
+                            size: 25,
+                            color: AppColors.softWhite,
+                          ),
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ),
-
-              photoMarker(current_photo_number, scrWidth),
-            ],
+                  photoMarker(current_photo_number, scrWidth),
+                ],
+              );
+            },
           ),
         ),
         Ammeneties(ammeneti_num: current_photo_number, ammeneti_reason: ""),
@@ -150,6 +155,7 @@ class _MobileamenitiespageState extends State<Mobileamenitiespage> {
   }
 }
 
+// Ammeneties class unchanged — no edits needed there
 class Ammeneties extends StatelessWidget {
   final int ammeneti_num;
   final String ammeneti_reason;
