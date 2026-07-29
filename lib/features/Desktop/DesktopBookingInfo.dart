@@ -12,35 +12,39 @@ class DesktopBookinginfo extends StatelessWidget {
     double scrWidth = MediaQuery.of(context).size.width;
     double containerWidth = scrWidth * 0.28;
 
-    return Padding(
-      padding: EdgeInsets.only(left: scrWidth * 0.035),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          CanvaSans(
-            text: "Booking Information",
-            fontsize: Fontsize.webH1,
-            fontWeight: FontWeight.w700,
-            fontcolor: AppColors.softblack,
-          ),
-          SizedBox(height: 30),
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                SizedBox(width: 20),
-                BookingHoursSection(containerWidth: containerWidth),
-                SizedBox(width: 20),
-                ImportantNotesSection(containerWidth: containerWidth),
-                SizedBox(width: 20),
-                RatesSection(containerWidth: containerWidth),
-              ],
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 55),
+          child: Align(
+            alignment: Alignment.topLeft,
+            child: CanvaSans(
+              text: "Booking Information",
+              fontsize: Fontsize.webH1,
+              fontWeight: FontWeight.w700,
+              fontcolor: AppColors.softblack,
             ),
           ),
-          SizedBox(height: 50),
-          LuxuryButton(text: "Book Now!"),
-        ],
-      ),
+        ),
+        SizedBox(height: 30),
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SizedBox(width: 20),
+              BookingHoursSection(containerWidth: containerWidth),
+              SizedBox(width: 20),
+              ImportantNotesSection(containerWidth: containerWidth),
+              SizedBox(width: 20),
+              RatesSection(containerWidth: containerWidth),
+            ],
+          ),
+        ),
+        SizedBox(height: 50),
+        LuxuryButton(text: "Book Now!"),
+      ],
     );
   }
 }

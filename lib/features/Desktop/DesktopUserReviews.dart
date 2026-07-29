@@ -1,6 +1,8 @@
 import 'package:azure_website/core/constants/Colors.dart';
 import 'package:azure_website/core/constants/Fonts.dart';
 import 'package:azure_website/core/constants/Fontsizes.dart';
+import 'package:azure_website/features/Streams.dart';
+import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
 
 class Desktopuserreviews extends StatefulWidget {
@@ -11,19 +13,26 @@ class Desktopuserreviews extends StatefulWidget {
 }
 
 class _DesktopuserreviewsState extends State<Desktopuserreviews> {
-  int comNum = 1;
-  final int numOfCom = 8;
+  final PageController controller = PageController();
 
-  void left() {
-    if (comNum > 1) {
-      setState(() => comNum--);
-    }
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
   }
 
-  void right() {
-    if (comNum < numOfCom) {
-      setState(() => comNum++);
-    }
+  void goNext() {
+    controller.nextPage(
+      duration: Duration(milliseconds: 300),
+      curve: Curves.easeInOut,
+    );
+  }
+
+  void goPrevious() {
+    controller.previousPage(
+      duration: Duration(milliseconds: 300),
+      curve: Curves.easeInOut,
+    );
   }
 
   @override
@@ -36,9 +45,9 @@ class _DesktopuserreviewsState extends State<Desktopuserreviews> {
         child: IntrinsicHeight(
           child: Stack(
             children: [
-              Guests(comNum: comNum),
-              leftbutton(left),
-              rightbutton(right),
+              Guests(controller: controller),
+              leftbutton(goPrevious),
+              rightbutton(goNext),
             ],
           ),
         ),
@@ -52,9 +61,7 @@ class _DesktopuserreviewsState extends State<Desktopuserreviews> {
       child: Align(
         alignment: Alignment.centerLeft,
         child: IconButton(
-          onPressed: () {
-            switchcom();
-          },
+          onPressed: () => switchcom(),
           icon: Icon(
             Icons.chevron_left_rounded,
             size: 70,
@@ -71,9 +78,7 @@ class _DesktopuserreviewsState extends State<Desktopuserreviews> {
       child: Align(
         alignment: Alignment.centerRight,
         child: IconButton(
-          onPressed: () {
-            switchcom();
-          },
+          onPressed: () => switchcom(),
           icon: Icon(
             Icons.chevron_right_rounded,
             size: 70,
@@ -85,59 +90,22 @@ class _DesktopuserreviewsState extends State<Desktopuserreviews> {
   }
 }
 
-class Guests extends StatelessWidget {
-  final int comNum;
-  static const List<UserReview> guestReviews = [
-    UserReview(
-      userName: "Fish Umbrella Vacation",
-      userComment:
-          "“So happy! Tralalalalala, tralalaloo. We shall come back cause it’s slayy hoorahhhhhh.”",
-      rating: 5,
-    ),
-    UserReview(
-      userName: "Sarah Jenkins",
-      userComment:
-          "“Absolutely breathtaking views! The Serenity Suite lives up to its name perfectly. Highly recommend the wave pool.”",
-      rating: 4,
-    ),
-    UserReview(
-      userName: "David Cole",
-      userComment:
-          "“The complete kitchen facilities made our family stay incredibly convenient. Super clean and premium essentials.”",
-      rating: 5,
-    ),
-    UserReview(
-      userName: "Chasing Sunsets Travel",
-      userComment:
-          "“The complimentary high-speed Wi-Fi was an absolute lifesaver for my remote work sessions. 10/10 would stream here again!”",
-      rating: 5,
-    ),
-    UserReview(
-      userName: "The Wandering Foodie",
-      userComment:
-          "“Super love the kitchen setup! Cooked a complete boodle fight meal for the family easily. Slayy aesthetic vibes all around.”",
-      rating: 4,
-    ),
-    UserReview(
-      userName: "Marc & Lily",
-      userComment:
-          "“Bed sheets felt so premium and the fresh towels smelled amazing. Only downside was the Tuesday pool maintenance, but the beach access made up for it!”",
-      rating: 4,
-    ),
-    UserReview(
-      userName: "Cozy Backpacker",
-      userComment:
-          "“Clean as you go policy is totally fair. The host was incredibly responsive and the mailbox key pickup system was super smooth and hassle-free.”",
-      rating: 5,
-    ),
-    UserReview(
-      userName: "Disappointed Beachgoer",
-      userComment:
-          "“The room itself is quite beautiful and clean, but we forgot our proper swimwear and weren't allowed in the wave pool area. Strict rules!”",
-      rating: 3,
-    ),
-  ];
-  const Guests({required this.comNum, super.key});
+class Guests extends StatefulWidget {
+  final PageController controller;
+  const Guests({required this.controller, super.key});
+
+  @override
+  State<Guests> createState() => _GuestsState();
+}
+
+class _GuestsState extends State<Guests> {
+  late Stream<DatabaseEvent> streamBuilder;
+
+  @override
+  void initState() {
+    super.initState();
+    streamBuilder = readReviews();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -154,24 +122,94 @@ class Guests extends StatelessWidget {
               fontcolor: AppColors.softWhite,
               textAlign: TextAlign.center,
             ),
-            SizedBox(height: 20),
-            CanvaSans(
-              text: guestReviews[comNum - 1].userComment,
-              fontsize: Fontsize.webH3,
-              fontcolor: AppColors.softWhite,
-              textAlign: TextAlign.center,
-            ),
-            SizedBox(height: 20),
-            CanvaSans(
-              text: guestReviews[comNum - 1].userName,
-              fontsize: Fontsize.webH3,
-              fontcolor: AppColors.softWhite,
-              textAlign: TextAlign.center,
-            ),
             SizedBox(height: 40),
-            Rating(rating: guestReviews[comNum - 1].rating),
+            Expanded(
+              child: StreamBuilder(
+                stream: streamBuilder,
+                builder: (context, asyncSnapshot) {
+                  if (!asyncSnapshot.hasData) {
+                    return Center(child: CircularProgressIndicator());
+                  }
+                  final dataSnapshot = asyncSnapshot.data!.snapshot;
+                  if (dataSnapshot.exists) {
+                    final Map<dynamic, dynamic> allReviews =
+                        dataSnapshot.value as Map<dynamic, dynamic>;
+                    final List<dynamic> reviewsList = allReviews.values
+                        .toList();
+
+                    return PageView(
+                      controller: widget.controller,
+                      physics: NeverScrollableScrollPhysics(),
+                      children: List.generate(reviewsList.length, (index) {
+                        final review = reviewsList[index];
+                        return GuestsBody(
+                          username: review['username'],
+                          statement: review['statement'],
+                          rating: review['rating'],
+                        );
+                      }),
+                    );
+                  }
+                  if (asyncSnapshot.hasError) {
+                    return Center(
+                      child: CanvaSans(
+                        text: "Uh Oh... Something went wrong",
+                        fontcolor: AppColors.lightorange,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    );
+                  }
+                  return Center(
+                    child: CanvaSans(
+                      text: "No Comments Recorded",
+                      fontWeight: FontWeight.w600,
+                      fontsize: Fontsize.webH2,
+                      fontcolor: AppColors.mainBG,
+                    ),
+                  );
+                },
+              ),
+            ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class GuestsBody extends StatelessWidget {
+  final String username;
+  final String statement;
+  final int rating;
+  const GuestsBody({
+    required this.username,
+    required this.statement,
+    required this.rating,
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          CanvaSans(
+            text: statement,
+            fontsize: Fontsize.webH3,
+            fontcolor: AppColors.softWhite,
+            textAlign: TextAlign.center,
+          ),
+          SizedBox(height: 20),
+          CanvaSans(
+            text: username,
+            fontsize: Fontsize.webH3,
+            fontcolor: AppColors.softWhite,
+            textAlign: TextAlign.center,
+          ),
+          SizedBox(height: 40),
+          Rating(rating: rating),
+        ],
       ),
     );
   }
@@ -207,30 +245,18 @@ class _RatingState extends State<Rating> {
           (widget.rating > 2) ? Icons.star : Icons.star_border,
           color: Colors.amber,
           size: starsize,
-        ), // F
+        ),
         Icon(
           (widget.rating > 3) ? Icons.star : Icons.star_border,
           color: Colors.amber,
           size: starsize,
-        ), // F
+        ),
         Icon(
           (widget.rating > 4) ? Icons.star : Icons.star_border,
           color: Colors.amber,
           size: starsize,
-        ), // F
+        ),
       ],
     );
   }
-}
-
-class UserReview {
-  final String userName;
-  final String userComment;
-  final int rating; // Must be between 1 and 5
-
-  const UserReview({
-    required this.userName,
-    required this.userComment,
-    required this.rating,
-  });
 }
