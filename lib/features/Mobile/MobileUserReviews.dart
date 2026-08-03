@@ -148,7 +148,19 @@ class _GuestsState extends State<Guests> {
                     allReviews = dataSnapshot.value as Map<dynamic, dynamic>;
                     //get just the values ignoring the keys
                     reviewsList = allReviews.values.toList();
-                    debugPrint("$reviewsList");
+
+                    //Filter out reviewlist to only include those with Monitired set to true
+                    for (int i = reviewsList.length - 1; i >= 0; i--) {
+                      // debugPrint("int $i = ${reviewsList[i]}");
+                      if (!reviewsList[i]["Monitored"]) {
+                        // print(
+                        //   "int $i = ${reviewsList[i]["username"]} ${reviewsList[i]["Monitored"]}",
+                        // );
+                        reviewsList.remove(reviewsList[i]);
+                      }
+                    }
+
+                    // debugPrint("$reviewsList");
 
                     return PageView(
                       controller: widget.controller,

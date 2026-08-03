@@ -1,6 +1,7 @@
 import 'package:azure_website/core/constants/Colors.dart';
 import 'package:azure_website/core/constants/Fonts.dart';
 import 'package:azure_website/core/constants/Fontsizes.dart';
+import 'package:azure_website/features/Mobile/LeaveReview/CustomDialogBox.dart';
 import 'package:azure_website/features/Mobile/MobileAmenities.dart';
 import 'package:azure_website/features/Mobile/MobileAvailabity.dart';
 import 'package:azure_website/features/Mobile/MobileBookingInfo.dart';
@@ -9,6 +10,7 @@ import 'package:azure_website/features/Mobile/MobileUserReviews.dart';
 import 'package:azure_website/features/Mobile/MovileFooter.dart';
 import 'package:azure_website/widgets/Snakcbar.dart';
 import 'package:flutter/material.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 class MobileLandingpage extends StatefulWidget {
   const MobileLandingpage({super.key});
@@ -19,12 +21,18 @@ class MobileLandingpage extends StatefulWidget {
 
 class _MobileLandingpageState extends State<MobileLandingpage> {
   int currentpage = 1;
+  bool showDaialogbox = false;
 
   void changepage(int newpage) {
     if (currentpage != newpage) {
-      debugPrint("new page is $newpage");
+      //  debugPrint("new page is $newpage");
       setState(() => currentpage = newpage);
     }
+  }
+
+  void toggleDialog() {
+    setState(() => showDaialogbox = !showDaialogbox);
+    // debugPrint("showDaialogbox => $showDaialogbox");
   }
 
   @override
@@ -32,21 +40,28 @@ class _MobileLandingpageState extends State<MobileLandingpage> {
     double scrWitdth = MediaQuery.of(context).size.width;
     double scrHeight = MediaQuery.of(context).size.height;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: SizedBox(
-          width: 200,
-          child: Image.asset('assets/images/Serenity_Suites.png'),
-        ),
-        backgroundColor: AppColors.mainBG,
-      ),
+    return Stack(
+      children: [
+        Scaffold(
+          appBar: AppBar(
+            title: SizedBox(
+              width: 200,
+              child: Image.asset('assets/images/Serenity_Suites.png'),
+            ),
+            backgroundColor: AppColors.mainBG,
+          ),
 
-      drawer: Navigationdrawer(
-        changepage: changepage,
-        currentpage: currentpage,
-      ),
-      backgroundColor: AppColors.mainBG,
-      body: _buildBody(scrWitdth, scrHeight),
+          drawer: Navigationdrawer(
+            changepage: changepage,
+            currentpage: currentpage,
+            toggledialog: toggleDialog,
+          ),
+          backgroundColor: AppColors.mainBG,
+          body: _buildBody(scrWitdth, scrHeight),
+        ),
+
+        if (showDaialogbox) Customdialogbox(toggleDialog: toggleDialog),
+      ],
     );
   }
 
@@ -78,7 +93,6 @@ class _MobileLandingpageState extends State<MobileLandingpage> {
               SizedBox(height: 30),
               MobileUserReviews(),
               SizedBox(height: 30),
-
               MobileAvailabilityPage(),
               SizedBox(height: 30),
               MobileFooter(),
@@ -182,10 +196,12 @@ class _MobileLandingpageState extends State<MobileLandingpage> {
 
 class Navigationdrawer extends StatefulWidget {
   final Function(int) changepage;
+  final VoidCallback toggledialog;
   final int currentpage;
   const Navigationdrawer({
     required this.changepage,
     required this.currentpage,
+    required this.toggledialog,
     super.key,
   });
 
@@ -236,13 +252,15 @@ class _NavigationdrawerState extends State<Navigationdrawer> {
                   tileNum: 4,
                   currentpage: widget.currentpage,
                 ),
-                // CustomNavigationTile(
-                //   icon: Icons.king_bed_outlined,
-                //   text: "Amenities",
-                //   changepage: widget.changepage,
-                //   tileNum: 5,
-                //   currentpage: widget.currentpage,
-                // ),
+                Divider(thickness: 2),
+                LeaveAComment(
+                  icon: PhosphorIcons.chatCenteredTextBold,
+                  text: "Leave a Comment",
+
+                  tileNum: 5,
+                  currentpage: widget.currentpage,
+                  toggledialog: widget.toggledialog,
+                ),
               ],
             ),
           ),
@@ -289,6 +307,44 @@ class CustomNavigationTile extends StatelessWidget {
           message: "This page is still under construction >:(",
           type: SnackBarType.warning,
         );
+      }, // Assigns the passed action here
+    );
+  }
+}
+
+class LeaveAComment extends StatelessWidget {
+  final IconData icon;
+  final String text;
+  final int currentpage;
+  final int tileNum;
+  final VoidCallback toggledialog;
+
+  const LeaveAComment({
+    super.key,
+    required this.icon,
+    required this.text,
+    required this.currentpage,
+    required this.tileNum,
+    required this.toggledialog,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    bool isOnPage = currentpage == tileNum;
+    return ListTile(
+      leading: Icon(
+        icon,
+        color: isOnPage ? AppColors.midnightluxury : AppColors.softblack,
+      ),
+      title: CanvaSans(
+        text: text,
+        fontsize: Fontsize.mobileH3,
+        fontcolor: isOnPage ? AppColors.midnightluxury : AppColors.softblack,
+      ),
+      onTap: () {
+        //closes the navigationbox??
+        Navigator.of(context).pop();
+        toggledialog();
       }, // Assigns the passed action here
     );
   }
