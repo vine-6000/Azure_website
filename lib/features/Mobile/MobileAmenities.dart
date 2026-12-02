@@ -11,8 +11,8 @@ class Mobileamenitiespage extends StatefulWidget {
 }
 
 class _MobileamenitiespageState extends State<Mobileamenitiespage> {
-  int current_photo_number = 1;
-  final int number_of_photos = 5;
+  int curPhotoNum = 1;
+  final int totalNumberPhoto = 4;
 
   late Future<void> precacheFuture;
 
@@ -23,7 +23,7 @@ class _MobileamenitiespageState extends State<Mobileamenitiespage> {
   }
 
   Future<void> precacheAllImages() async {
-    for (int i = 1; i <= number_of_photos; i++) {
+    for (int i = 1; i <= totalNumberPhoto; i++) {
       await precacheImage(
         AssetImage('assets/images/Ammenitites_Photos/$i.jpg'),
         context,
@@ -63,8 +63,8 @@ class _MobileamenitiespageState extends State<Mobileamenitiespage> {
                     switchOutCurve: Curves.easeOut,
                     child: Image.asset(
                       width: scrWidth,
-                      'assets/images/Ammenitites_Photos/$current_photo_number.jpg',
-                      key: ValueKey<int>(current_photo_number),
+                      'assets/images/Ammenitites_Photos/$curPhotoNum.jpg',
+                      key: ValueKey<int>(curPhotoNum),
                       fit: BoxFit.cover,
                       alignment: Alignment.center,
                     ),
@@ -80,8 +80,8 @@ class _MobileamenitiespageState extends State<Mobileamenitiespage> {
                         ),
                         child: IconButton(
                           onPressed: () {
-                            if (current_photo_number > 1) {
-                              setState(() => current_photo_number--);
+                            if (curPhotoNum > 1) {
+                              setState(() => curPhotoNum--);
                             }
                           },
                           icon: Icon(
@@ -104,8 +104,8 @@ class _MobileamenitiespageState extends State<Mobileamenitiespage> {
                         ),
                         child: IconButton(
                           onPressed: () {
-                            if (current_photo_number < number_of_photos) {
-                              setState(() => current_photo_number++);
+                            if (curPhotoNum < totalNumberPhoto) {
+                              setState(() => curPhotoNum++);
                             }
                           },
                           icon: Icon(
@@ -117,18 +117,22 @@ class _MobileamenitiespageState extends State<Mobileamenitiespage> {
                       ),
                     ),
                   ),
-                  photoMarker(current_photo_number, scrWidth),
+                  photoMarker(curPhotoNum, scrWidth, totalNumberPhoto),
                 ],
               );
             },
           ),
         ),
-        Ammeneties(ammeneti_num: current_photo_number, ammeneti_reason: ""),
+        Ammeneties(ammeneti_num: curPhotoNum, ammeneti_reason: ""),
       ],
     );
   }
 
-  Widget photoMarker(int current_photo_number, double scrWidth) {
+  Widget photoMarker(
+    int current_photo_number,
+    double scrWidth,
+    int totalNumberPhoto,
+  ) {
     return Padding(
       padding: const EdgeInsets.all(15),
       child: Align(
@@ -138,7 +142,7 @@ class _MobileamenitiespageState extends State<Mobileamenitiespage> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: List.generate(5, (index) {
+            children: List.generate(totalNumberPhoto, (index) {
               int dotNumber = index + 1;
               return Icon(
                 current_photo_number == dotNumber
@@ -170,7 +174,6 @@ class Ammeneties extends StatelessWidget {
     "Complimentary High-Speed Wi-Fi and Unlimited Netflix",
     "Complete Kitchen Facilities, including:",
     "Fresh Towels and Complimentary Guest Essentials",
-    "Free Parking",
   ];
   static final List<Widget> subheading = [
     Column(
@@ -227,16 +230,7 @@ class Ammeneties extends StatelessWidget {
         ),
       ],
     ),
-    CanvaSans(
-      text: "",
-      fontsize: Fontsize.mobileBody,
-      fontcolor: AppColors.softblack,
-    ),
-    CanvaSans(
-      text: "In front of Home Depot",
-      fontsize: Fontsize.mobileBody,
-      fontcolor: AppColors.softblack,
-    ),
+    CanvaSans(text: "", fontsize: Fontsize.mobileBody),
   ];
 
   @override

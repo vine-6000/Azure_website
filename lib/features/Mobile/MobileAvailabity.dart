@@ -1,7 +1,7 @@
-import 'package:azure_website/core/constants/Colors.dart';
+
 import 'package:azure_website/core/constants/Fonts.dart';
 import 'package:azure_website/core/constants/Fontsizes.dart';
-import 'package:azure_website/features/Mobile/Calendar/ViewCalendar.dart';
+import 'package:azure_website/widgets/Calendar/ViewCalendar.dart';
 import 'package:flutter/material.dart';
 
 class MobileAvailabilityPage extends StatefulWidget {

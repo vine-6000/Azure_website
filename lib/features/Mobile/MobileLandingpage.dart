@@ -1,7 +1,7 @@
 import 'package:azure_website/core/constants/Colors.dart';
 import 'package:azure_website/core/constants/Fonts.dart';
 import 'package:azure_website/core/constants/Fontsizes.dart';
-import 'package:azure_website/features/Mobile/LeaveReview/CustomDialogBox.dart';
+import 'package:azure_website/widgets/LeaveReview/CustomDialogBox.dart';
 import 'package:azure_website/features/Mobile/MobileAmenities.dart';
 import 'package:azure_website/features/Mobile/MobileAvailabity.dart';
 import 'package:azure_website/features/Mobile/MobileBookingInfo.dart';
@@ -21,7 +21,7 @@ class MobileLandingpage extends StatefulWidget {
 
 class _MobileLandingpageState extends State<MobileLandingpage> {
   int currentpage = 1;
-  bool showDaialogbox = false;
+ 
 
   void changepage(int newpage) {
     if (currentpage != newpage) {
@@ -29,7 +29,7 @@ class _MobileLandingpageState extends State<MobileLandingpage> {
       setState(() => currentpage = newpage);
     }
   }
-
+ bool showDaialogbox = false;
   void toggleDialog() {
     setState(() => showDaialogbox = !showDaialogbox);
     // debugPrint("showDaialogbox => $showDaialogbox");

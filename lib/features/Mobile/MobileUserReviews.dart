@@ -137,35 +137,18 @@ class _GuestsState extends State<Guests> {
                 stream: streamBuilder,
                 builder: (context, asyncSnapshot) {
                   if (!asyncSnapshot.hasData) {
-                    return Expanded(child: CircularProgressIndicator());
+                    return Center(child: CircularProgressIndicator());
                   }
-                  //get the datasnapshot
-                  final dataSnapshot =
-                      asyncSnapshot.data!.snapshot; // <-- .snapshot here
-                  Map<dynamic, dynamic> allReviews = {};
-                  List<dynamic> reviewsList = [];
+                  final dataSnapshot = asyncSnapshot.data!.snapshot;
                   if (dataSnapshot.exists) {
-                    allReviews = dataSnapshot.value as Map<dynamic, dynamic>;
-                    //get just the values ignoring the keys
-                    reviewsList = allReviews.values.toList();
-
-                    //Filter out reviewlist to only include those with Monitired set to true
-                    for (int i = reviewsList.length - 1; i >= 0; i--) {
-                      // debugPrint("int $i = ${reviewsList[i]}");
-                      if (!reviewsList[i]["Monitored"]) {
-                        // print(
-                        //   "int $i = ${reviewsList[i]["username"]} ${reviewsList[i]["Monitored"]}",
-                        // );
-                        reviewsList.remove(reviewsList[i]);
-                      }
-                    }
-
-                    // debugPrint("$reviewsList");
+                    final Map<dynamic, dynamic> allReviews =
+                        dataSnapshot.value as Map<dynamic, dynamic>;
+                    final List<dynamic> reviewsList = allReviews.values
+                        .toList();
 
                     return PageView(
                       controller: widget.controller,
-                      physics:
-                          NeverScrollableScrollPhysics(), // disables manual swiping
+                      physics: NeverScrollableScrollPhysics(),
                       children: List.generate(reviewsList.length, (index) {
                         final review = reviewsList[index];
                         return GuestsBody(
@@ -189,7 +172,7 @@ class _GuestsState extends State<Guests> {
                     child: CanvaSans(
                       text: "No Comments Recorded",
                       fontWeight: FontWeight.w600,
-                      fontsize: Fontsize.mobileH2,
+                      fontsize: Fontsize.webH2,
                       fontcolor: AppColors.mainBG,
                     ),
                   );

@@ -1,8 +1,8 @@
 import 'package:azure_website/core/constants/Colors.dart';
 import 'package:azure_website/core/constants/Fonts.dart';
 import 'package:azure_website/core/constants/Fontsizes.dart';
-import 'package:azure_website/features/Mobile/Calendar/Clientsidecode.dart';
-import 'package:azure_website/features/Mobile/Calendar/InfoButton.dart';
+import 'package:azure_website/widgets/Calendar/Clientsidecode.dart';
+import 'package:azure_website/widgets/Calendar/InfoButton.dart';
 import 'package:azure_website/widgets/Loadingwidets.dart';
 import 'package:azure_website/widgets/Snakcbar.dart';
 import 'package:flutter/material.dart';
