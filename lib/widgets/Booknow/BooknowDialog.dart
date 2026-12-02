@@ -1,10 +1,10 @@
+//packages
+import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
+//core
 import 'package:azure_website/core/constants/Colors.dart';
 import 'package:azure_website/core/constants/Fonts.dart';
 import 'package:azure_website/core/constants/Fontsizes.dart';
-import 'package:azure_website/main.dart';
-import 'package:azure_website/widgets/Snakcbar.dart';
-import 'package:flutter/material.dart';
-import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 
 Future<void> bookNowDialog(BuildContext context) {
   // Easily changeable sizes
@@ -23,15 +23,27 @@ Future<void> bookNowDialog(BuildContext context) {
     OwnerClass(
       info: "bewbfvjkhesv",
       name: "Giovanny Roman Dizon",
-      profilepic: "",
+      profilepic: "gio.jpg",
+      link: "https://www.facebook.com/giovanniboygio.dizon",
     ),
-    OwnerClass(info: "bewbfvjkhesv", name: "Leny Nucum Dizon", profilepic: ""),
     OwnerClass(
       info: "bewbfvjkhesv",
-      name: "Ezzelin Irvine Dizon",
-      profilepic: "",
+      name: "Leny Nucum Dizon",
+      profilepic: "leny.jpg",
+      link: "https://www.facebook.com/leny.dizon",
     ),
-    OwnerClass(info: "bewbfvjkhesv", name: "Charlamagne Dizon", profilepic: ""),
+    OwnerClass(
+      info: "The creator of this website",
+      name: "Ezzelin Irvine Dizon",
+      profilepic: "irvine.jpg",
+      link: "https://www.facebook.com/irvine.dizon.9",
+    ),
+    OwnerClass(
+      info: "The designer of the website",
+      name: "Charlamagne Dizon",
+      profilepic: "charla.jpg",
+      link: "https://www.facebook.com/CDizon.11",
+    ),
   ];
 
   return showDialog(
@@ -52,47 +64,61 @@ Future<void> bookNowDialog(BuildContext context) {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               CanvaSans(
-                text: "Choose one of the owners:",
+                text: "Lets contact one of the Owners!",
                 fontWeight: FontWeight.bold,
                 fontsize: Fontsize.mobileH2,
+                textAlign: TextAlign.center,
               ),
               const SizedBox(height: 12),
               for (final owners in listOwners) ...[
                 SizedBox(height: cardGap),
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(cardPadding),
-                  decoration: BoxDecoration(
+                Material(
+                  color: CardColor,
+                  borderRadius: BorderRadius.circular(cardRadius),
+                  child: InkWell(
                     borderRadius: BorderRadius.circular(cardRadius),
-                    border: Border.all(color: Colors.black, width: 0.5),
-                    color: CardColor,
-                  ),
-                  child: Row(
-                    children: [
-                      const CircleAvatar(
-                        radius: circularAvatarRadius,
-                        // backgroundImage: AssetImage('assets/images/profile.jpg'),
-                        child: Icon(Icons.person),
+                    onTap: () => openLink(owners.link),
+                    child: Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(cardPadding),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(cardRadius),
+                        border: Border.all(color: Colors.black, width: 0.5),
+                        color: CardColor,
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            CanvaSans(
-                              text: owners.name,
-                              maxlines: 1,
-                              fontsize: Fontsize.mobileH3,
+                      child: Row(
+                        children: [
+                          Padding(
+                            padding: EdgeInsets.fromLTRB(5, 0, 5, 0),
+                            child: CircleAvatar(
+                              radius: circularAvatarRadius,
+                              backgroundImage: AssetImage(
+                                "assets/images/BooknowPics/${owners.profilepic}",
+                              ),
                             ),
-                            SizedBox(height: 4),
-                            CanvaSans(
-                              text: owners.info,
-                              fontsize: Fontsize.mobileBody,
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                CanvaSans(
+                                  text: owners.name,
+                                  maxlines: 1,
+                                  fontsize: Fontsize.mobileH3,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                                SizedBox(height: 4),
+                                CanvaSans(
+                                  text: owners.info,
+                                  fontsize: Fontsize.mobileBody,
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
                 ),
               ],
@@ -104,13 +130,22 @@ Future<void> bookNowDialog(BuildContext context) {
   );
 }
 
+Future<void> openLink(String url) async {
+  final uri = Uri.parse(url);
+  if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
+    debugPrint('Could not launch $url');
+  }
+}
+
 class OwnerClass {
   String name;
   String info;
   String profilepic;
+  String link;
   OwnerClass({
     required this.info,
     required this.name,
     required this.profilepic,
+    required this.link,
   });
 }
