@@ -7,7 +7,7 @@ import 'package:azure_website/features/Mobile/MobileAvailabity.dart';
 import 'package:azure_website/features/Mobile/MobileBookingInfo.dart';
 import 'package:azure_website/features/Mobile/MobileMeetHostspage.dart';
 import 'package:azure_website/features/Mobile/MobileUserReviews.dart';
-import 'package:azure_website/features/Mobile/MovileFooter.dart';
+import 'package:azure_website/features/Mobile/MobileFooter.dart';
 import 'package:azure_website/widgets/Snakcbar.dart';
 import 'package:flutter/material.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';

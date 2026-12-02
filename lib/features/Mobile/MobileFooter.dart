@@ -1,14 +1,26 @@
+//Flutter
+import 'package:flutter/material.dart';
+
+//Packages
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
+//Core
 import 'package:azure_website/core/constants/Colors.dart';
 import 'package:azure_website/core/constants/Fonts.dart';
 import 'package:azure_website/core/constants/Fontsizes.dart';
-import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class MobileFooter extends StatelessWidget {
   const MobileFooter({super.key});
+  Future<void> openLink(String url) async {
+    final uri = Uri.parse(url);
+    if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
+      debugPrint('Could not launch $url');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+    double iconSizes = 30;
     double scrWidth = MediaQuery.of(context).size.width;
     return Stack(
       children: [
@@ -30,7 +42,7 @@ class MobileFooter extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  const SizedBox(width: 10),
+                  const SizedBox(width: 15),
                   SizedBox(
                     width: 230,
                     child: Image.asset(
@@ -41,16 +53,31 @@ class MobileFooter extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 30),
-              const Row(
+              Row(
                 children: [
-                  FaIcon(FontAwesomeIcons.facebook, color: AppColors.softWhite),
-                  SizedBox(width: 10),
-                  FaIcon(
-                    FontAwesomeIcons.instagram,
-                    color: AppColors.softWhite,
+                  InkWell(
+                    onTap: () => openLink(
+                      'https://www.facebook.com/profile.php?id=100095294306147',
+                    ),
+                    child: FaIcon(
+                      FontAwesomeIcons.facebook,
+                      color: AppColors.softWhite,
+                      size: iconSizes,
+                    ),
+                  ),
+                  const SizedBox(width: 16),
+                  InkWell(
+                    onTap: () =>
+                        openLink('https://www.instagram.com/your_handle'),
+                    child: FaIcon(
+                      FontAwesomeIcons.instagram,
+                      color: AppColors.softWhite,
+                      size: iconSizes,
+                    ),
                   ),
                 ],
               ),
+
               const SizedBox(height: 15),
               CanvaSans(
                 text: "Contact us at:",
@@ -58,15 +85,16 @@ class MobileFooter extends StatelessWidget {
                 fontcolor: AppColors.softWhite,
               ),
               CanvaSans(
-                text: "#0123456789",
+                text: "0908 550 4880",
                 fontsize: Fontsize.mobileBody,
                 fontcolor: AppColors.softWhite,
               ),
               CanvaSans(
-                text: "info@serenitysuites.com",
+                text: "serenitysuitee@gmail.com",
                 fontsize: Fontsize.mobileBody,
                 fontcolor: AppColors.softWhite,
               ),
+
               const SizedBox(height: 15),
               CanvaSans(
                 text: "San Fernando Interchange, San Fernando,",
