@@ -21,7 +21,6 @@ class MobileLandingpage extends StatefulWidget {
 
 class _MobileLandingpageState extends State<MobileLandingpage> {
   int currentpage = 1;
- 
 
   void changepage(int newpage) {
     if (currentpage != newpage) {
@@ -29,7 +28,8 @@ class _MobileLandingpageState extends State<MobileLandingpage> {
       setState(() => currentpage = newpage);
     }
   }
- bool showDaialogbox = false;
+
+  bool showDaialogbox = false;
   void toggleDialog() {
     setState(() => showDaialogbox = !showDaialogbox);
     // debugPrint("showDaialogbox => $showDaialogbox");
@@ -156,7 +156,7 @@ class _MobileLandingpageState extends State<MobileLandingpage> {
           mainAxisSize: MainAxisSize.max,
           children: [
             CanvaSans(
-              text: "Azure North Condominium Pampanga",
+              text: "Azure North Staycation",
               fontWeight: FontWeight.w800,
               fontsize: Fontsize.mobileH1,
             ),
