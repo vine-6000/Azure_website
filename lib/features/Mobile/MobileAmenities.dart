@@ -12,7 +12,7 @@ class Mobileamenitiespage extends StatefulWidget {
 
 class _MobileamenitiespageState extends State<Mobileamenitiespage> {
   int curPhotoNum = 1;
-  final int totalNumberPhoto = 4;
+  final int totalNumberPhoto = 8;
 
   late Future<void> precacheFuture;
 
@@ -123,7 +123,7 @@ class _MobileamenitiespageState extends State<Mobileamenitiespage> {
             },
           ),
         ),
-        Ammeneties(ammeneti_num: curPhotoNum, ammeneti_reason: ""),
+        Ammeneties(curPhotoCount: curPhotoNum),
       ],
     );
   }
@@ -138,7 +138,7 @@ class _MobileamenitiespageState extends State<Mobileamenitiespage> {
       child: Align(
         alignment: Alignment.bottomCenter,
         child: SizedBox(
-          width: 100,
+          width: 120,
           child: Row(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -149,7 +149,7 @@ class _MobileamenitiespageState extends State<Mobileamenitiespage> {
                     ? Icons.circle
                     : Icons.circle_outlined,
                 color: Colors.white,
-                size: 13,
+                size: 10,
               );
             }),
           ),
@@ -161,19 +161,19 @@ class _MobileamenitiespageState extends State<Mobileamenitiespage> {
 
 // Ammeneties class unchanged — no edits needed there
 class Ammeneties extends StatelessWidget {
-  final int ammeneti_num;
-  final String ammeneti_reason;
-  const Ammeneties({
-    required this.ammeneti_num,
-    required this.ammeneti_reason,
-    super.key,
-  });
+  final int curPhotoCount;
+
+  const Ammeneties({required this.curPhotoCount, super.key});
 
   static final List<String> ammenetieHeader = [
     "Wave Pool and Man-made Beach Access",
     "Complimentary High-Speed Wi-Fi and Unlimited Netflix",
     "Complete Kitchen Facilities, including:",
     "Fresh Towels and Complimentary Guest Essentials",
+    "Amazing Views",
+    "Man-made beach",
+    "",
+    "COMING SOON!",
   ];
   static final List<Widget> subheading = [
     Column(
@@ -231,6 +231,10 @@ class Ammeneties extends StatelessWidget {
       ],
     ),
     CanvaSans(text: "", fontsize: Fontsize.mobileBody),
+    CanvaSans(text: "", fontsize: Fontsize.mobileBody),
+    CanvaSans(text: "", fontsize: Fontsize.mobileBody),
+    CanvaSans(text: "", fontsize: Fontsize.mobileBody),
+    CanvaSans(text: "", fontsize: Fontsize.mobileBody),
   ];
 
   @override
@@ -246,12 +250,12 @@ class Ammeneties extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
             CanvaSans(
-              text: ammenetieHeader[ammeneti_num - 1],
+              text: ammenetieHeader[curPhotoCount - 1],
               fontsize: Fontsize.mobileH3,
               fontWeight: FontWeight.w600,
             ),
             const SizedBox(height: 5),
-            subheading[ammeneti_num - 1],
+            subheading[curPhotoCount - 1],
           ],
         ),
       ),

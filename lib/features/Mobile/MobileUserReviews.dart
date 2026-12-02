@@ -172,7 +172,7 @@ class _GuestsState extends State<Guests> {
                     child: CanvaSans(
                       text: "No Comments Recorded",
                       fontWeight: FontWeight.w600,
-                      fontsize: Fontsize.webH2,
+                      fontsize: Fontsize.mobileH2,
                       fontcolor: AppColors.mainBG,
                     ),
                   );
