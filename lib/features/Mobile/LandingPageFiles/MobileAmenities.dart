@@ -170,17 +170,17 @@ class Ammeneties extends StatelessWidget {
     "Complimentary High-Speed Wi-Fi and Unlimited Netflix",
     "Complete Kitchen Facilities, including:",
     "Fresh Towels and Complimentary Guest Essentials",
-    "Amazing Views",
-    "Man-made beach",
-    "",
-    "COMING SOON!",
+    "Breathtaking Views of the Surrounding Landscape",
+    "Your Own Private Slice of Beach, Steps Away",
+    "Peaceful Lounge Areas Made for Unwinding",
+    "More Exciting Amenities Coming Soon!",
   ];
   static final List<Widget> subheading = [
     Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         CanvaSans(
-          text: "Our rates are ₱200 per day per person.",
+          text: "Our rates are ₱200 per person.",
           fontsize: Fontsize.mobileBody,
           fontcolor: AppColors.softblack,
           textAlign: TextAlign.start,
