@@ -217,7 +217,7 @@ class RatesSection extends StatelessWidget {
             ),
             SizedBox(height: 5),
             CanvaSans(
-              text: "₱2,500 (2 people)",
+              text: "₱2,000 (2 people)",
               fontsize: Fontsize.mobileH3,
               fontcolor: textColor,
             ),
@@ -228,7 +228,7 @@ class RatesSection extends StatelessWidget {
             ),
             SizedBox(height: 5),
             CanvaSans(
-              text: "₱2,800 (2 people)",
+              text: "₱2,500 (2 people)",
               fontsize: Fontsize.mobileH3,
               fontcolor: textColor,
             ),

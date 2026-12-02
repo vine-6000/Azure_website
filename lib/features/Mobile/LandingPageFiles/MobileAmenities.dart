@@ -65,6 +65,7 @@ class _MobileamenitiespageState extends State<Mobileamenitiespage> {
                       width: scrWidth,
                       'assets/images/Ammenitites_Photos/$curPhotoNum.jpg',
                       key: ValueKey<int>(curPhotoNum),
+                      cacheWidth: 800,
                       fit: BoxFit.cover,
                       alignment: Alignment.center,
                     ),
@@ -180,7 +181,7 @@ class Ammeneties extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         CanvaSans(
-          text: "Our rates are ₱200 per person.",
+          text: "Pool rates are ₱200 per person.",
           fontsize: Fontsize.mobileBody,
           fontcolor: AppColors.softblack,
           textAlign: TextAlign.start,
