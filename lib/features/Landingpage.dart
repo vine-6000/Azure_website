@@ -1,6 +1,6 @@
 import 'package:azure_website/features/Desktop/DesktopLandingpage.dart';
 import 'package:azure_website/features/Ipad/IpadLandingpage.dart';
-import 'package:azure_website/features/Mobile/MobileLandingpage.dart';
+import 'package:azure_website/features/Mobile/LandingPageFiles/MobileLandingpage.dart';
 import 'package:flutter/material.dart';
 
 class Landingpage extends StatefulWidget {
@@ -34,14 +34,18 @@ class _LandingpageState extends State<Landingpage> {
       ),
       body: LayoutBuilder(
         builder: (context, constraints) {
-          if (constraints.maxWidth > 1024) {
+          //// Before: constraints.maxWidth > 1024
+          if (constraints.maxWidth > 600) {
             // Schedule the string update safely AFTER the build frame completes
             _updateLayoutText("Desktop");
+
             return const DesktopLandingpage();
-          } else if (constraints.maxWidth > 600) {
-            _updateLayoutText("Tablet/Ipad");
-            return const IpadLandingpage(); // Missing 'const' added here too!
-          } else {
+          }
+          // else if (constraints.maxWidth > 600) {
+          //   _updateLayoutText("Tablet/Ipad");
+          //   return const IpadLandingpage(); // Missing 'const' added here too!
+          // }
+          else {
             _updateLayoutText("Phone");
             return const MobileLandingpage();
           }

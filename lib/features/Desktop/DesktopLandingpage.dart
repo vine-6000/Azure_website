@@ -5,7 +5,7 @@ import 'package:azure_website/features/Desktop/DesktopAmenities.dart';
 import 'package:azure_website/features/Desktop/DesktopBookingInfo.dart';
 import 'package:azure_website/features/Desktop/DesktopFooter.dart';
 import 'package:azure_website/features/Desktop/DesktopUserReviews.dart';
-import 'package:azure_website/features/Mobile/MobileAmenities.dart';
+import 'package:azure_website/features/Mobile/LandingPageFiles/MobileAmenities.dart';
 import 'package:azure_website/features/Mobile/MobileMeetHostspage.dart';
 import 'package:azure_website/widgets/Snakcbar.dart';
 import 'package:flutter/material.dart';

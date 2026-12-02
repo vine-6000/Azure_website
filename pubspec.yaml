@@ -71,6 +71,7 @@ flutter:
     - assets/images/Ammenitites_Photos/
     - assets/images/Meet_Hosts_Photos/
     - assets/images/backgrounds/
+    - assets/images/BooknowPics/
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg

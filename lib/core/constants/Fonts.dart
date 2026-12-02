@@ -38,6 +38,7 @@ class CanvaSans extends StatelessWidget {
   final FontWeight fontWeight;
   final Color fontcolor;
   final TextAlign textAlign;
+  final int? maxlines;
 
   const CanvaSans({
     required this.text,
@@ -45,6 +46,7 @@ class CanvaSans extends StatelessWidget {
     this.fontWeight = FontWeight.normal,
     this.fontcolor = AppColors.softblack,
     this.textAlign = TextAlign.start,
+    this.maxlines,
     super.key,
   });
 
@@ -53,6 +55,7 @@ class CanvaSans extends StatelessWidget {
     return Text(
       textAlign: textAlign,
       text,
+      maxLines: maxlines,
       style: GoogleFonts.inter(
         color: fontcolor,
         fontSize: fontsize,

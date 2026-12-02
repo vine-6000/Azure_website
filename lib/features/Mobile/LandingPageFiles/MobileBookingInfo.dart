@@ -1,6 +1,7 @@
 import 'package:azure_website/core/constants/Colors.dart';
 import 'package:azure_website/core/constants/Fonts.dart';
 import 'package:azure_website/core/constants/Fontsizes.dart';
+import 'package:azure_website/widgets/Booknow/BooknowDialog.dart';
 import 'package:azure_website/widgets/Snakcbar.dart';
 import 'package:flutter/material.dart';
 
@@ -258,9 +259,8 @@ class LuxuryButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return OutlinedButton(
-      onPressed: () {
-        showCustomSnackBar(context, "User clicked Book now!");
-      },
+      onPressed: () => bookNowDialog(context),
+
       style: OutlinedButton.styleFrom(
         // 1. Match the dark brown/charcoal text & border color from your image
         side: const BorderSide(color: Color(0xFF4A3E3D), width: 1.0),
